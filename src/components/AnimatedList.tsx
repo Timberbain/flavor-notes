@@ -72,11 +72,15 @@ const AnimatedList: React.FC<AnimatedListProps> = ({
   const [bottomGradientOpacity, setBottomGradientOpacity] = useState<number>(1);
 
   const handleItemMouseEnter = useCallback((index: number) => {
+    // A keypress that didn't change the index leaves the flag set; clear it so
+    // pointer-driven selection never triggers keyboard auto-scroll.
+    keyboardNavRef.current = false;
     setSelectedIndex(index);
   }, []);
 
   const handleItemClick = useCallback(
     (item: string, index: number) => {
+      keyboardNavRef.current = false;
       setSelectedIndex(index);
       if (onItemSelect) {
         onItemSelect(item, index);
