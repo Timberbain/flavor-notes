@@ -63,7 +63,14 @@ function Digit({ place, value, height, digitStyle }: DigitProps) {
     );
   }
 
-  // Numeric digit
+  return <NumericDigit place={place} value={value} height={height} digitStyle={digitStyle} />;
+}
+
+interface NumericDigitProps extends DigitProps {
+  place: number;
+}
+
+function NumericDigit({ place, value, height, digitStyle }: NumericDigitProps) {
   const valueRoundedToPlace = getValueRoundedToPlace(value, place);
   const animatedValue = useSpring(valueRoundedToPlace);
 
